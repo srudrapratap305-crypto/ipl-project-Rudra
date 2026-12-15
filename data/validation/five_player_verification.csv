@@ -1,0 +1,7 @@
+player_display,dataset_name,seasons,innings,not_outs,dismissals,balls_faced,calc_runs,official_runs,runs_diff,calc_avg,official_avg,avg_diff,calc_sr,official_sr,sr_diff,status
+Virat Kohli,V Kohli,2008-2024,244,37,207,6065,8004,8004,0,38.67,38.67,0.0,131.97,131.97,0.0,Verified Exact
+Shikhar Dhawan,S Dhawan,2008-2024,221,29,192,5324,6769,6769,0,35.26,35.26,0.0,127.14,127.14,0.0,Verified Exact
+David Warner,DA Warner,2009-2024,184,22,162,4697,6565,6565,0,40.52,40.52,0.0,139.77,139.77,0.0,Verified Exact
+Suresh Raina,SK Raina,2008-2021,200,30,170,4043,5528,5528,0,32.52,32.52,0.0,136.73,136.73,0.0,Verified Exact
+Chris Gayle,CH Gayle,2009-2021,141,16,125,3333,4965,4965,0,39.72,39.72,0.0,148.96,148.96,0.0,Verified Exact
+AB de Villiers,AB de Villiers,2008-2021,170,40,130,3403,5162,5162,0,39.71,39.71,0.0,151.69,151.69,0.0,Verified Exact

@@ -1,0 +1,24 @@
+{
+  "name": "IPL Analytics Navy & Orange",
+  "dataColors": [
+    "#0F2544",
+    "#F26522",
+    "#0EA5E9",
+    "#1E3A5F",
+    "#FB923C",
+    "#38BDF8",
+    "#475569",
+    "#10B981"
+  ],
+  "background": "#F8FAFC",
+  "foreground": "#0F2544",
+  "tableAccent": "#F26522",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#FFFFFF" } } }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#E2E8F0" } }, "radius": 8 }]
+      }
+    }
+  }
+}

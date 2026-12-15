@@ -1,0 +1,11 @@
+check_id,check_name,passed,details,status
+CHK-01,Referential Integrity (0 orphan deliveries),True,orphan_count=0,PASS
+CHK-02,Batsman Runs Conservation Across All Tables,True,"deliveries=329798, batting=329798, season=329798, comparison=329798",PASS
+CHK-03,Bowler Wickets Conservation Across Tables,True,"deliveries=11795, bowling=11795, comparison=11795",PASS
+CHK-04,Zero-Dismissal Batters Safe NaN Average,True,"zero_dismissal_players=48, all_nan=True",PASS
+CHK-05,Tied Bowling Rank Preserved (Narine & Ashwin),True,"SP Narine rank=5, R Ashwin rank=5",PASS
+CHK-06,"Super Over Exclusion (Virat Kohli = 8,004)",True,V Kohli runs=8004,PASS
+CHK-07,"Not-Out Innings Rule (MS Dhoni 95 NO, 39.13 Avg)",True,"MS Dhoni not_outs=95, avg=39.13",PASS
+CHK-08,Player Standardization (NA Saini -> Navdeep Saini),True,unique_players=731,PASS
+CHK-09,Deterministic Missing City & Extras Resolution,True,"null_city=0, null_extras_type=0",PASS
+CHK-10,SQLite SQL Aggregation & RANK() Parity,True,"SQL top-5 match=True; Narine rank=5, Ashwin rank=5",PASS

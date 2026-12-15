@@ -1,0 +1,94 @@
+// ============================================================================
+// IPL_Dashboard_Measures.dax : Power BI DAX Measures (BCCI-Aligned Rules)
+// Project 21: IPL Player Performance Dashboard
+// ============================================================================
+
+// --- Core Batting Measures (Main Innings Only: is_super_over = 0) ---
+
+Total Runs =
+CALCULATE(
+    SUM(FACT_DELIVERY[batsman_runs]),
+    FACT_DELIVERY[is_super_over] = 0
+)
+
+Legal Balls Faced =
+CALCULATE(
+    COUNTROWS(FACT_DELIVERY),
+    FACT_DELIVERY[is_super_over] = 0,
+    FACT_DELIVERY[is_ball_faced] = 1
+)
+
+Innings Batted =
+CALCULATE(
+    DISTINCTCOUNT(FACT_DELIVERY[match_id]),
+    FACT_DELIVERY[is_super_over] = 0
+)
+
+Times Dismissed =
+CALCULATE(
+    COUNTROWS(FACT_DELIVERY),
+    FACT_DELIVERY[is_super_over] = 0,
+    FACT_DELIVERY[is_wicket] = 1,
+    FACT_DELIVERY[dismissal_kind] <> "retired hurt",
+    USERELATIONSHIP(DIM_PLAYER[player_name], FACT_DELIVERY[player_dismissed])
+)
+
+Not Out Innings =
+MAX(0, [Innings Batted] - [Times Dismissed])
+
+Batting Average =
+DIVIDE([Total Runs], [Times Dismissed], BLANK())
+
+Batting Strike Rate =
+DIVIDE([Total Runs] * 100, [Legal Balls Faced], BLANK())
+
+Total Fours =
+CALCULATE(
+    COUNTROWS(FACT_DELIVERY),
+    FACT_DELIVERY[is_super_over] = 0,
+    FACT_DELIVERY[batsman_runs] = 4
+)
+
+Total Sixes =
+CALCULATE(
+    COUNTROWS(FACT_DELIVERY),
+    FACT_DELIVERY[is_super_over] = 0,
+    FACT_DELIVERY[batsman_runs] = 6
+)
+
+// --- Core Bowling Measures ---
+
+Bowler Wickets =
+CALCULATE(
+    SUM(FACT_DELIVERY[is_bowler_wicket]),
+    FACT_DELIVERY[is_super_over] = 0
+)
+
+Bowling Legal Balls =
+CALCULATE(
+    SUM(FACT_DELIVERY[is_legal_ball]),
+    FACT_DELIVERY[is_super_over] = 0
+)
+
+Runs Conceded =
+CALCULATE(
+    SUM(FACT_DELIVERY[bowler_runs_conceded]),
+    FACT_DELIVERY[is_super_over] = 0
+)
+
+Bowling Economy =
+DIVIDE([Runs Conceded], DIVIDE([Bowling Legal Balls], 6), BLANK())
+
+Bowling Average =
+DIVIDE([Runs Conceded], [Bowler Wickets], BLANK())
+
+Bowling Strike Rate =
+DIVIDE([Bowling Legal Balls], [Bowler Wickets], BLANK())
+
+// --- Ranking Measures (Tie-Aware) ---
+
+Batting Runs Rank =
+RANKX(ALL(DIM_PLAYER[player_name]), [Total Runs], , DESC, SKIP)
+
+Bowling Wickets Rank =
+RANKX(ALL(DIM_PLAYER[player_name]), [Bowler Wickets], , DESC, SKIP)
